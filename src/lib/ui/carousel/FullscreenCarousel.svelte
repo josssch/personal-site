@@ -67,11 +67,17 @@
         if (panel) updateClippingPaths()
     })
 
+    let lastScrollTimeout: ReturnType<typeof setTimeout> | undefined
+    let lastScrolledAtMs: number | undefined
     function onMouseWheel(event: WheelEvent) {
         const deltaX = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY
         if (deltaX === 0) return
+
         event.preventDefault()
         panel.scrollLeft += deltaX
+
+        clearTimeout(lastScrollTimeout)
+        lastScrolledAtMs = Date.now()
     }
 
     let enableSnapping = true
@@ -115,7 +121,20 @@
         }
     }
 
-    function onScrollEnd() {
+    const MIN_SCROLL_TIME_MS = 300
+
+    function onScrollEnd({ ignoreTimeout = false } = {}) {
+        const remainingTimeMs = MIN_SCROLL_TIME_MS - (Date.now() - (lastScrolledAtMs ?? 0))
+        if (!ignoreTimeout && lastScrolledAtMs != null && remainingTimeMs > 0) {
+            clearTimeout(lastScrollTimeout)
+            lastScrollTimeout = setTimeout(() => {
+                onScrollEnd({ ignoreTimeout: true })
+                lastScrollTimeout = undefined
+            }, remainingTimeMs)
+
+            return
+        }
+
         const panelWidth = panel.clientWidth
         const scrollX = panel.scrollLeft
 
@@ -244,7 +263,7 @@
     use:dragToScroll={{ xMultiplier: 2, yMultiplier: 0 }}
     onscroll={onScroll}
     onwheel={onMouseWheel}
-    onscrollend={onScrollEnd}
+    onscrollend={() => onScrollEnd()}
     style="--count: {forArr.length}; --current-index: {currentIndex}; {style ?? ''}"
     class={merge('size-full overflow-x-scroll overflow-y-hidden overscroll-none', clazz)}
     tabindex="-1"
