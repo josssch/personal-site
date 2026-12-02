@@ -1,7 +1,7 @@
 <script lang="ts">
     import type { HTMLAttributes } from 'svelte/elements'
 
-    import merge from '$lib/utils/class-merge'
+    import merge from '#lib/utils/class-merge.ts'
 
     interface Props extends HTMLAttributes<HTMLDivElement> {
         stepCount?: number

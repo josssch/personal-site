@@ -1,7 +1,7 @@
 <script lang="ts">
     import type { EventHandler } from 'svelte/elements'
 
-    import merge from '$lib/utils/class-merge'
+    import merge from '#lib/utils/class-merge.ts'
 
     const {
         src,

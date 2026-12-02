@@ -1,11 +1,11 @@
 <script lang="ts">
-    import { afterNavigate, replaceState } from '$app/navigation'
+    import { afterNavigate, goto } from '$app/navigation'
     import { page } from '$app/state'
     import { onDestroy, untrack } from 'svelte'
 
-    import { projects } from '$lib/data/projects'
-    import FullscreenCarousel from '$lib/ui/carousel/FullscreenCarousel.svelte'
-    import ProjectScreen from '$lib/ui/carousel/ProjectScreen.svelte'
+    import { projects } from '#lib/data/projects.ts'
+    import FullscreenCarousel from '#lib/ui/carousel/FullscreenCarousel.svelte'
+    import ProjectScreen from '#lib/ui/carousel/ProjectScreen.svelte'
 
     let carousel: FullscreenCarousel
 
@@ -26,27 +26,33 @@
 
     // get the initial index out of the window hash (minus one)
     const initialHash = window.location.hash ? window.location.hash.slice(1) : null
+
     const initialIndex = initialHash ? allProjects.findIndex(p => p.slug === initialHash) : -1
 
     // update the window hash every time the index changes
     // fixme: makes it so users can't edit the hash
     let index = $state(initialIndex >= 0 && initialIndex < allProjects.length ? initialIndex : 0)
+
     const project = $derived(allProjects[index])
 
-    $effect(() =>
-        replaceState(
-            project ? `#${project.slug}` : '',
-            untrack(() => page.state),
-        ),
-    )
+    $effect(() => {
+        goto(project ? `#${project.slug}` : '', {
+            shallow: true,
+            replace: true,
+            state: untrack(() => page.state),
+        })
+    })
 
-    afterNavigate(() => {
+    afterNavigate(({ shallow, type }) => {
+        if (shallow && type === 'goto') return
         if (!project) return
 
         // this is to let the individual project screen know there was a transition
         // and should display a back button
-        replaceState('', {
-            from: `/#${project.slug}`,
+        goto('', {
+            shallow: true,
+            replace: true,
+            state: { from: `/#${project.slug}` },
         })
     })
 

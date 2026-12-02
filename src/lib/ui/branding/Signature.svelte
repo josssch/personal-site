@@ -14,9 +14,9 @@
 <script lang="ts">
     import type { CrossfadeParams } from 'svelte/transition'
 
-    import { browser } from '$app/environment'
+    import { browser } from '$app/env'
 
-    import merge from '$lib/utils/class-merge'
+    import merge from '#lib/utils/class-merge.ts'
 
     const { class: clazz = '', crossfadeKey = null as string | null, ...props } = $props()
 

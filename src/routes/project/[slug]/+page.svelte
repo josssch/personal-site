@@ -1,21 +1,21 @@
 <script lang="ts">
-    import type { Project } from '$lib/types/project'
+    import type { Project } from '#lib/types/project.ts'
 
     import ArrowLeft from '@lucide/svelte/icons/arrow-left'
     import { page } from '$app/state'
     import { onMount } from 'svelte'
 
-    import { projects } from '$lib/data/projects'
-    import { insetReceive, insetReturn } from '$lib/inset-transition'
-    import BlurDown from '$lib/ui/animators/BlurDown.svelte'
-    import FlyUp from '$lib/ui/animators/FlyUp.svelte'
-    import SlideInText from '$lib/ui/animators/SlideInText.svelte'
-    import Detail from '$lib/ui/components/Detail.svelte'
-    import DetailsGrid from '$lib/ui/components/DetailsGrid.svelte'
-    import Image from '$lib/ui/layout/Image.svelte'
-    import ChipSpan from '$lib/ui/typography/ChipSpan.svelte'
-    import FancyLink from '$lib/ui/typography/FancyLink.svelte'
-    import Markdown from '$lib/ui/typography/Markdown.svelte'
+    import { projects } from '#lib/data/projects.ts'
+    import { insetReceive, insetReturn } from '#lib/inset-transition.ts'
+    import BlurDown from '#lib/ui/animators/BlurDown.svelte'
+    import FlyUp from '#lib/ui/animators/FlyUp.svelte'
+    import SlideInText from '#lib/ui/animators/SlideInText.svelte'
+    import Detail from '#lib/ui/components/Detail.svelte'
+    import DetailsGrid from '#lib/ui/components/DetailsGrid.svelte'
+    import Image from '#lib/ui/layout/Image.svelte'
+    import ChipSpan from '#lib/ui/typography/ChipSpan.svelte'
+    import FancyLink from '#lib/ui/typography/FancyLink.svelte'
+    import Markdown from '#lib/ui/typography/Markdown.svelte'
 
     const BODY_STYLES = [
         'theme-bg-(--project-theme-bg)',
@@ -50,8 +50,8 @@
 
 <main
     class="main bg-theme-bg-1 text-theme-on-bg"
-    in:insetReceive={{ key: `project-${project.slug}`, registerReturn: true }}
-    out:insetReturn={{
+    in:insetReceive|global={{ key: `project-${project.slug}`, registerReturn: true }}
+    out:insetReturn|global={{
         key: `project-${project.slug}`,
         shouldRun: () => {
             // only run the transition if the user is navigating to the projects page

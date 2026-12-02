@@ -1,4 +1,4 @@
-import type { MetaTagsProps } from '$lib/types/meta-tags'
+import type { MetaTagsProps } from '#lib/types/meta-tags.ts'
 import type { PageLoad } from './$types'
 
 export const load: PageLoad = () => ({

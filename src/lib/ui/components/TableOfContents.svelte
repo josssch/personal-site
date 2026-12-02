@@ -1,12 +1,12 @@
 <script lang="ts">
-    import type { HeadingEntry } from '$lib/types/toc-entry'
+    import type { HeadingEntry } from '#lib/types/toc-entry.ts'
     import type { HTMLAttributes } from 'svelte/elements'
 
     import ChevronRight from '@lucide/svelte/icons/chevron-right'
     import { onMount } from 'svelte'
 
-    import merge from '$lib/utils/class-merge'
-    import scrollToElement from '$lib/utils/scroll-to-element'
+    import merge from '#lib/utils/class-merge.ts'
+    import scrollToElement from '#lib/utils/scroll-to-element.ts'
 
     interface Props extends HTMLAttributes<HTMLDivElement> {
         headings: HeadingEntry[]

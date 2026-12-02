@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { MetaTagsProps } from '$lib/types/meta-tags'
+    import type { MetaTagsProps } from '#lib/types/meta-tags.ts'
 
     const {
         title = '',

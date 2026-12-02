@@ -1,4 +1,4 @@
-import type { Link } from '$lib/types/link'
+import type { Link } from '#lib/types/link.ts'
 
 import Github from '@lucide/svelte/icons/github'
 import Mail from '@lucide/svelte/icons/mail'

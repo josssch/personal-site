@@ -2,7 +2,7 @@ import type { Action } from 'svelte/action'
 
 import { onMount } from 'svelte'
 
-import { isIntersecting } from '$lib/utils/dom'
+import { isIntersecting } from '#lib/utils/dom.ts'
 
 export type AnimationTrigger = 'instant' | 'intersection' | 'manual'
 

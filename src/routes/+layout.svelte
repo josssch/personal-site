@@ -1,15 +1,15 @@
 <script lang="ts">
-    import type { MetaTagsProps } from '$lib/types/meta-tags'
+    import type { MetaTagsProps } from '#lib/types/meta-tags.ts'
 
     import { page } from '$app/state'
     import { onMount } from 'svelte'
     import { blur } from 'svelte/transition'
 
-    import { DEFAULT_META_TAGS } from '$lib/data/default-meta'
-    import Signature from '$lib/ui/branding/Signature.svelte'
-    import Center from '$lib/ui/layout/Center.svelte'
-    import MetaTags from '$lib/ui/layout/MetaTags.svelte'
-    import NavBar, { SIGNATURE_NAV_KEY } from '$lib/ui/layout/NavBar.svelte'
+    import { DEFAULT_META_TAGS } from '#lib/data/default-meta.ts'
+    import Signature from '#lib/ui/branding/Signature.svelte'
+    import Center from '#lib/ui/layout/Center.svelte'
+    import MetaTags from '#lib/ui/layout/MetaTags.svelte'
+    import NavBar, { SIGNATURE_NAV_KEY } from '#lib/ui/layout/NavBar.svelte'
 
     import '../tailwind.css'
 
@@ -70,7 +70,6 @@
         <NavBar
             items={[
                 { href: '/', label: 'Projects' },
-                // { href: '/tutoring', label: 'Tutoring' },
                 { href: '/about', label: 'About' },
             ]}
         />

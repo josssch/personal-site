@@ -1,4 +1,4 @@
-import type { Project } from '$lib/types/project'
+import type { Project } from '#lib/types/project.ts'
 
 import Download from '@lucide/svelte/icons/download'
 import GitBranch from '@lucide/svelte/icons/git-branch'
@@ -21,8 +21,8 @@ export const projects: Record<string, Project> = {
         title: 'Orbiting',
         summary:
             "A beautiful, yet, customizable control panel for all your apps. It's the best way to have complete control over your app in production.",
-        description: () => import('$lib/ui/projects/OrbitingDescription.svelte'),
-        detailComponent: () => import('$lib/ui/projects/OrbitingDetail.svelte'),
+        description: () => import('#lib/ui/projects/OrbitingDescription.svelte'),
+        detailComponent: () => import('#lib/ui/projects/OrbitingDetail.svelte'),
         links: [
             {
                 icon: Globe,
@@ -50,8 +50,8 @@ export const projects: Record<string, Project> = {
         title: 'Easy Menu',
         summary:
             'A script runner that lives in your macOS menu bar. Run things, without the typing.',
-        description: () => import('$lib/ui/projects/MenuBarDescription.svelte'),
-        detailComponent: () => import('$lib/ui/projects/MenuBarDetail.svelte'),
+        description: () => import('#lib/ui/projects/MenuBarDescription.svelte'),
+        detailComponent: () => import('#lib/ui/projects/MenuBarDetail.svelte'),
         links: [
             {
                 icon: GitBranch,
@@ -77,8 +77,8 @@ export const projects: Record<string, Project> = {
         title: 'Mock UI',
         summary:
             'A no-fluff starting point for building user interfaces, no setup required. Meant to accelerate minimum viable products and help ship faster.',
-        description: () => import('$lib/ui/projects/MockUIDescription.svelte'),
-        detailComponent: () => import('$lib/ui/projects/MockUIDetail.svelte'),
+        description: () => import('#lib/ui/projects/MockUIDescription.svelte'),
+        detailComponent: () => import('#lib/ui/projects/MockUIDetail.svelte'),
         links: [
             {
                 icon: Globe,

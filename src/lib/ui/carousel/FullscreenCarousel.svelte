@@ -13,17 +13,17 @@
     lang="ts"
     generics="T = any"
 >
-    import type { ScrollToWaitHandle } from '$lib/utils/scroll-to-wait'
+    import type { ScrollToWaitHandle } from '#lib/utils/scroll-to-wait.ts'
     import type { Snippet } from 'svelte'
 
     import ArrowLeft from '@lucide/svelte/icons/arrow-left'
     import ArrowRight from '@lucide/svelte/icons/arrow-right'
-    import { browser } from '$app/environment'
+    import { browser } from '$app/env'
     import { onMount } from 'svelte'
 
-    import merge from '$lib/utils/class-merge'
-    import isEventSupported from '$lib/utils/is-event-supported'
-    import scrollToWait from '$lib/utils/scroll-to-wait'
+    import merge from '#lib/utils/class-merge.ts'
+    import isEventSupported from '#lib/utils/is-event-supported.ts'
+    import scrollToWait from '#lib/utils/scroll-to-wait.ts'
     import { dragToScroll } from '../drag-to-scroll'
     import CircleButton from '../form/CircleButton.svelte'
 
@@ -49,12 +49,12 @@
     }: Props = $props()
 
     const isScrollEndSupported = browser && isEventSupported('onscrollend')
-
     let panel: HTMLDivElement
     const screenElements: HTMLElement[] = $state([])
 
     // start the value off with whatever the initial value of currentIndex is
     let targetIndex = currentIndex
+
     let lastScrollTo: ScrollToWaitHandle | null = null
 
     onMount(() => navigateTo(currentIndex, { instant: true }))
@@ -71,6 +71,7 @@
     let lastScrolledAtMs: number | undefined
     function onMouseWheel(event: WheelEvent) {
         const deltaX = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY
+
         if (deltaX === 0) return
 
         event.preventDefault()

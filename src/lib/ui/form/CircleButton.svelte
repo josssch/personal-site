@@ -1,5 +1,5 @@
 <script lang="ts">
-    import merge from '$lib/utils/class-merge'
+    import merge from '#lib/utils/class-merge.ts'
     import Button from './Button.svelte'
 
     const { children, class: clazz = '', ...props } = $props()

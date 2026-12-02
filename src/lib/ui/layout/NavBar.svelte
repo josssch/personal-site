@@ -6,11 +6,11 @@
 </script>
 
 <script lang="ts">
-    import type { NavBarItem } from '$lib/types/nav-item'
+    import type { NavBarItem } from '#lib/types/nav-item.ts'
 
     import Menu from '@lucide/svelte/icons/menu'
     import X from '@lucide/svelte/icons/x'
-    import { browser } from '$app/environment'
+    import { browser } from '$app/env'
     import { afterNavigate } from '$app/navigation'
     import { page } from '$app/state'
     import { onMount } from 'svelte'
@@ -21,12 +21,9 @@
 
     const { items = [] as NavBarItem[] } = $props()
     const itemPlayers: SlideInText[] = $derived(new Array(items.length).fill(null))
-
     let scrollY = $state(browser ? window.scrollY : 0)
     let innerWidth = $state(browser ? window.innerWidth : 0)
-
     const isScrolled = $derived(scrollY > 0)
-
     let navMenuWrapper: HTMLDivElement
     let navMenuHeight = $state(0)
 
@@ -45,6 +42,7 @@
     $effect(() => {
         // when the scroll height changes, or the window width changes
         ;(void scrollY, innerWidth)
+
         isExpanded = false
     })
 
@@ -64,7 +62,9 @@
         })
     })
 
-    afterNavigate(() => {
+    afterNavigate(({ shallow, type }) => {
+        if (shallow && type === 'goto') return
+
         isExpanded = false
     })
 

@@ -1,4 +1,4 @@
-import type { WorkExperience } from '$lib/types/work-experience'
+import type { WorkExperience } from '#lib/types/work-experience.ts'
 
 export const experience: WorkExperience[] = [
     {

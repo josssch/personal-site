@@ -1,22 +1,22 @@
 <script lang="ts">
-    import type { HeadingEntry } from '$lib/types/toc-entry'
+    import type { HeadingEntry } from '#lib/types/toc-entry.ts'
 
     import { page } from '$app/state'
     import { onMount } from 'svelte'
 
-    import { education } from '$lib/data/education'
-    import { socialLinks } from '$lib/data/social-links'
-    import { experience } from '$lib/data/work-experience'
-    import BlurDown from '$lib/ui/animators/BlurDown.svelte'
-    import SlideInText from '$lib/ui/animators/SlideInText.svelte'
-    import Signature from '$lib/ui/branding/Signature.svelte'
-    import InfoCard from '$lib/ui/components/InfoCard.svelte'
-    import TableOfContents from '$lib/ui/components/TableOfContents.svelte'
-    import FancyLink from '$lib/ui/typography/FancyLink.svelte'
-    import Markdown from '$lib/ui/typography/Markdown.svelte'
-    import scrollToElement from '$lib/utils/scroll-to-element'
-    import toHash from '$lib/utils/to-hash'
-
+    import { education } from '#lib/data/education.ts'
+    import { socialLinks } from '#lib/data/social-links.ts'
+    import { experience } from '#lib/data/work-experience.ts'
+    import BlurDown from '#lib/ui/animators/BlurDown.svelte'
+    import SlideInText from '#lib/ui/animators/SlideInText.svelte'
+    import Signature from '#lib/ui/branding/Signature.svelte'
+    import InfoCard from '#lib/ui/components/InfoCard.svelte'
+    import TableOfContents from '#lib/ui/components/TableOfContents.svelte'
+    import FancyLink from '#lib/ui/typography/FancyLink.svelte'
+    import Markdown from '#lib/ui/typography/Markdown.svelte'
+    import scrollToElement from '#lib/utils/scroll-to-element.ts'
+    import toHash from '#lib/utils/to-hash.ts'
+ 
     const headings: HeadingEntry[] = [
         { id: 'greeting', label: 'Introduction' },
 

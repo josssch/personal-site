@@ -1,7 +1,7 @@
-import type { MetaTagsProps } from '$lib/types/meta-tags'
+import type { MetaTagsProps } from '#lib/types/meta-tags.ts'
 import type { EntryGenerator, PageLoad } from './$types'
 
-import { projects } from '$lib/data/projects'
+import { projects } from '#lib/data/projects.ts'
 
 // because I am doing static rendering, this is used by the static adapter
 // to prerender all of the project pages

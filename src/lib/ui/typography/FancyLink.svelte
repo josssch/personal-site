@@ -1,7 +1,7 @@
 <script lang="ts">
-    import type { Link } from '$lib/types/link'
+    import type { Link } from '#lib/types/link.ts'
 
-    import merge from '$lib/utils/class-merge'
+    import merge from '#lib/utils/class-merge.ts'
 
     const { link, class: clazz = '' }: { link: Link; class?: string } = $props()
 </script>

@@ -4,7 +4,7 @@
 
     import History from '@lucide/svelte/icons/history'
 
-    import merge from '$lib/utils/class-merge'
+    import merge from '#lib/utils/class-merge.ts'
 
     interface Props extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
         leadIn?: Snippet | string

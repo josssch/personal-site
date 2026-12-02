@@ -1,10 +1,10 @@
 <script lang="ts">
-    import type { Project } from '$lib/types/project'
+    import type { Project } from '#lib/types/project.ts'
 
     import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right'
 
-    import { insetSend } from '$lib/inset-transition'
-    import merge from '$lib/utils/class-merge'
+    import { insetSend } from '#lib/inset-transition.ts'
+    import merge from '#lib/utils/class-merge.ts'
     import ProjectResources from './ProjectResources.svelte'
 
     const { project, class: clazz = '' }: { project: Project; class?: string } = $props()

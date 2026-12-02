@@ -1,11 +1,11 @@
 <script lang="ts">
-    import type { Project } from '$lib/types/project'
+    import type { Project } from '#lib/types/project.ts'
     import type { ScreenState } from './FullscreenCarousel.svelte'
 
     import Maximize from '@lucide/svelte/icons/maximize'
 
-    import { insetSend } from '$lib/inset-transition'
-    import merge from '$lib/utils/class-merge'
+    import { insetSend } from '#lib/inset-transition.ts'
+    import merge from '#lib/utils/class-merge.ts'
     import FlyUp from '../animators/FlyUp.svelte'
     import SlideInText from '../animators/SlideInText.svelte'
     import ProjectResources from '../components/ProjectResources.svelte'

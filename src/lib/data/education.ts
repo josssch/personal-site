@@ -1,4 +1,4 @@
-import type { Education } from '$lib/types/education'
+import type { Education } from '#lib/types/education.ts'
 
 export const education: Education[] = [
     {
